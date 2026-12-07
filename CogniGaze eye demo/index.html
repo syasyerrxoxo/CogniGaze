@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniGaze Eye Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="eye-demo.js" defer></script>
+    <script type="module" src="eye-landmarks.js"></script>
+</head>
+<body>
+    <main>
+        <h1>CogniGaze Eye Demo</h1>
+        <p>Step 1: camera preview. Photos and video are not saved.</p>
+
+        <div class="camera-box">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="landmark-overlay"></canvas>
+</div>
+
+<p id="tracking-status" role="status" aria-live="polite">
+    Loading MediaPipe...
+</p>
+
+        <p id="status" role="status" aria-live="polite">
+            Camera is off.
+        </p>
+
+        <div class="actions">
+            <button id="start-camera" type="button">
+                Start Camera
+            </button>
+
+            <button id="stop-camera" type="button" disabled>
+                Stop Camera
+            </button>
+        </div>
+        <section class="eye-section">
+    <h2>Eye Close-ups</h2>
+
+    <p>
+        Enlarged camera crops. No pupil measurement yet.
+        The camera and eye close-ups are displayed as a mirror.
+Right and left labels refer to your own eyes.
+    </p>
+
+    <div class="eye-grid">
+        <article>
+            <h3>Your Right Eye</h3>
+            <canvas id="right-eye-crop" width="480" height="240"></canvas>
+        </article>
+
+        <article>
+            <h3>Your Left Eye</h3>
+            <canvas id="left-eye-crop" width="480" height="240"></canvas>
+        </article>
+    </div>
+
+    <p id="crop-status" role="status">
+        Start the camera to inspect your eyes.
+    </p>
+</section>
+    </main>
+</body>
+</html>
