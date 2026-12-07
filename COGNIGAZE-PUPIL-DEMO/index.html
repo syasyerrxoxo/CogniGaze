@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CogniGaze Pupil Lab V2</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>CogniGaze</h1>
+
+    <p>Pupil Detection Lab V2</p>
+
+    <div id="status" role="status">
+        Loading MediaPipe...
+    </div>
+
+
+    <!-- CAMERA PREVIEW -->
+
+    <div class="camera-container">
+
+        <video
+            id="video"
+            autoplay
+            muted
+            playsinline>
+        </video>
+
+        <canvas id="overlay"></canvas>
+
+    </div>
+
+
+    <!-- DETECTION LEGEND -->
+
+    <p>
+        <span class="iris">● Iris</span>
+        ·
+        <span class="pupil">● Pupil</span>
+        ·
+        <span class="centre">● Centre</span>
+    </p>
+
+
+    <!-- CAMERA CONTROLS -->
+
+    <div class="controls">
+
+        <button id="startBtn" disabled>
+            Start Camera
+        </button>
+
+        <button id="stopBtn" disabled>
+            Stop Camera
+        </button>
+
+        <label>
+            <input id="debug" type="checkbox">
+            Debug Mode
+        </label>
+
+    </div>
+
+
+    <!-- MEASUREMENT RESULTS -->
+
+    <div class="eye-grid">
+
+
+        <!-- LEFT EYE -->
+
+        <section>
+
+            <h2>Left Eye</h2>
+
+            <p id="leftData">
+                Waiting for detection...
+            </p>
+
+            <div class="debug" hidden>
+
+                <canvas id="leftEye"></canvas>
+
+                <canvas id="leftMask"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT EYE -->
+
+        <section>
+
+            <h2>Right Eye</h2>
+
+            <p id="rightData">
+                Waiting for detection...
+            </p>
+
+            <div class="debug" hidden>
+
+                <canvas id="rightEye"></canvas>
+
+                <canvas id="rightMask"></canvas>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script type="module" src="pupil-demo.js"></script>
+
+</body>
+
+</html>
